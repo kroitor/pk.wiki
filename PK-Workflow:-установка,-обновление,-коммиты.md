@@ -59,11 +59,13 @@ npm update
 
 ## Запуск
 
-Сначала надо запустить mongodb (он должен крутиться на локалхосте на 27017 порту):
+Сначала надо запустить mongodb (он должен крутиться на локалхосте на 27017 порту). Для MacOS это делается ручным запуском демона `mongod` (ему надо указать папку с базами данных):
 
 ```bash
 mongod --dbpath ~/pk/db
 ```
+
+На FreeBSD он запускается как-то по-другому, и настраивается тоже. Вот тут есть мануал: [How to Install MongoDB on FreeBSD 10.1](https://www.digitalocean.com/community/tutorials/how-to-install-mongodb-on-freebsd-10-1)
 
 Сервер запускается так:
 
