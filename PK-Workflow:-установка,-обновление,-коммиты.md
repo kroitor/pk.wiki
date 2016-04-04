@@ -102,42 +102,81 @@ Waiting for PIDS: ....
 # 
 ```
 
-После запуска `mongod` запускаем `rc`-скрипт `pk`. Из соображений безопасности, `pk` лучше запускать от имени своего пользователя (не `root`). Команды для запуска, перезапуска и остановки выглядят аналогично:
-
-```bash
-$ /usr/local/etc/rc.d/pk start
-Starting pk.
-$
-
-...
-
-$ /usr/local/etc/rc.d/pk restart
-Stopping pk.
-Waiting for PIDS: ....
-Starting pk.
-$
-
-...
-
-$ /usr/local/etc/rc.d/pk stop
-Stopping pk.
-Waiting for PIDS: ....
-$
-```
-
-Перед самым первым запуском вышеуказанных скриптов необходимо добавить следующие настройки в файл `/etc/rc.conf`:
+Перед самым первым запуском `mongod` необходимо добавить следующий параметр в файл `/etc/rc.conf`:
 
 ```bash
 mongod_enable="YES"
-pk_enable="YES"
 ```
 
-Если вышеуказанные настройки не добавлены, при попытке выполнить `rc`-скрипт, система сообщит об ошибке:
+В настоящий момент параметр `mongod_enable` уже установлен, а при его остутствии система сообщит об ошибке:
 
 ```bash
-$ /usr/local/etc/rc.d/pk start
-Cannot 'start' pk. Set pk_enable to YES in /etc/rc.conf or use 'onestart' instead of 'start'.
+# /usr/local/etc/rc.d/mongod start
+Cannot 'start' mongod. Set mongod_enable to YES in /etc/rc.conf or use 'onestart' instead of 'start'.
+#
+```
+
+После запуска `mongod` запускаем `rc`-скрипт `nodeapp`. Перед первичным запуском, необходимо указать имя файла приложения и рабочую директорию для `node`, добавив следующие параметры в файл `/etc/rc.conf`:
+
+```bash
+# PK node server setup
+nodeapp_enable="YES"
+nodeapp_folder="/usr/local/www/pk"
+nodeapp_script="pk.js"
+nodeapp_output="/usr/local/www/pk/logs/pk.log"
+```
+
+Опциональный параметр `nodeapp_output` специализирует файл вывода лога. Если он отсутствует, лог будет выводиться в файл `/var/log/nodeapp.log`.
+
+В настоящий момент все необходимые настройки уже добавлены в `/etc/rc.conf`, поэтому сразу после запуска `mongod` переходим к запуску `nodeapp`
+
+Из соображений безопасности, `nodeapp` лучше запускать от имени своего пользователя (не `root`). Команды для запуска, перезапуска и остановки выглядят аналогично:
+
+```bash
+$ /usr/local/etc/rc.d/nodeapp start
+Starting nodeapp.
+nodeapp started successfully. See '/usr/local/www/pk/logs/pk.log' for details.
+
+$
+
+...
+
+$ /usr/local/etc/rc.d/nodeapp restart
+Stopping nodeapp.
+Waiting for PIDS: ....
+Starting nodeapp.
+nodeapp started successfully. See '/usr/local/www/pk/logs/pk.log' for details.
+
+$
+
+...
+
+$ /usr/local/etc/rc.d/nodeapp stop
+Stopping nodeapp.
+Waiting for PIDS: ....
 $
 ```
 
-В данный момент все необходимые для исполнения скриптов настройки уже добавлены.
+Если необходимые параметры отсутствуют в `/etc/rc.conf` или указаны неверно, при попытке выполнить `nodeapp`, скрипт сообщит об проблеме и способе её решения, например:
+
+```bash
+$ /usr/local/etc/rc.d/nodeapp start
+Unable to start nodeapp because working directory is not specified.
+Please set up the 'nodeapp_folder' parameter in /etc/rc.conf.
+
+/usr/local/etc/rc.d/nodeapp: WARNING: failed precmd routine for nodeapp
+$
+
+...
+
+$ /usr/local/etc/rc.d/nodeapp start
+Unable to start nodeapp because 'p.js' does not exist.
+Please set up the correct 'nodeapp_script' in /etc/rc.conf.
+
+/usr/local/etc/rc.d/nodeapp: WARNING: failed precmd routine for nodeapp
+$
+
+...
+```
+
+[Исходник](https://github.com/tankakatan/node-tools) скрипта `nodeapp` лежит в открытом доступе. Замечания и комментарии приветствуются.
