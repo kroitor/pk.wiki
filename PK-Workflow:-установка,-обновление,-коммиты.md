@@ -57,7 +57,7 @@ npm update
 ./update.sh
 ```
 
-## Запуск
+## Запуск в локальном терминале
 
 Сначала надо запустить mongodb (он должен крутиться на локалхосте на 27017 порту). Для MacOS это делается ручным запуском демона `mongod` (ему надо указать папку с базами данных):
 
@@ -74,3 +74,70 @@ node pk.js
 ```
 
 В данный момент там валятся тесты (не работает БД), я пока еще выясняю причину, но HTTP должен завестись (правда ничего вразумительного отдаваться не будет).
+
+## Запуск на удалённом сервере
+
+Запуск, перезапуск и остановка node-сервера на удалённом хосте осуществляется с помощью `rc`-скриптов. Сначала запускается `mongod` (от имени `root`):
+
+```bash
+# /usr/local/etc/rc.d/mongod start
+Starting mongod.
+#
+```
+
+Перезапуск и остановка `mongod` осуществляются соответственно:
+
+```bash
+# /usr/local/etc/rc.d/mongod restart
+Stopping mongod.
+Waiting for PIDS: ....
+Starting mongod.
+#
+
+...
+
+# /usr/local/etc/rc.d/mongod stop
+Stopping mongod.
+Waiting for PIDS: ....
+# 
+```
+
+После запуска `mongod` запускаем `rc`-скрипт `pk`. Из соображений безопасности, `pk` лучше запускать от имени своего пользователя (не `root`). Команды для запуска, перезапуска и остановки выглядят аналогично:
+
+```bash
+$ /usr/local/etc/rc.d/pk start
+Starting pk.
+$
+
+...
+
+$ /usr/local/etc/rc.d/pk restart
+Stopping pk.
+Waiting for PIDS: ....
+Starting pk.
+$
+
+...
+
+$ /usr/local/etc/rc.d/pk stop
+Stopping pk.
+Waiting for PIDS: ....
+$
+```
+
+Перед самым первым запуском вышеуказанных скриптов необходимо добавить следующие настройки в файл `/etc/rc.conf`:
+
+```bash
+mongod_enable="YES"
+pk_enable="YES"
+```
+
+Если вышеуказанные настройки не добавлены, при попытке выполнить `rc`-скрипт, система сообщит об ошибке:
+
+```bash
+$ /usr/local/etc/rc.d/pk start
+Cannot 'start' pk. Set pk_enable to YES in /etc/rc.conf or use 'onestart' instead of 'start'.
+$
+```
+
+В данный момент все необходимые для исполнения скриптов настройки уже добавлены.
