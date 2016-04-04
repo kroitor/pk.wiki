@@ -11,13 +11,9 @@
 Конфиг загружается в поле `this.config` у приложения. Но как указать дефолтный конфиг? У компонентов в Useless можно задавать структуру **$defaults**, в которой будут указаны дефолтные значения полей this:
 
 ```javascript
-
-$trait ({
-
     $defaults: {
         config: {
             serverName: 'president-kids.ru' } }
-
     ...
 ```
 
