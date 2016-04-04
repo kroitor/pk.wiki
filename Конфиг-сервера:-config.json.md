@@ -4,7 +4,7 @@
 
 Создавать его вручную не нужно — он создается при запуске. А точнее, его содержимое читается и записывается назад (объединяясь с дефолтными параметрами) при каждом запуске.
 
-Все это менеджится новым серверным **$trait** в дистрибутиве Useless: [config.js](https://github.com/xpl/useless/blob/master/server/config.js]
+Все это менеджится новым серверным **$trait** в дистрибутиве Useless: [config.js](https://github.com/xpl/useless/blob/master/server/config.js)
 
 ## Как с этим работать
 
