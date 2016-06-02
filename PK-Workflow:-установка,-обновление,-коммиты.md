@@ -75,6 +75,29 @@ node pk.js
 
 В данный момент там валятся тесты (не работает БД), я пока еще выясняю причину, но HTTP должен завестись (правда ничего вразумительного отдаваться не будет).
 
+Если это вываливается с такой ошибкой:
+```
+mbp:pk igorkroitor$ node pk.js
+
+module.js:340
+    throw err;
+          ^
+Error: Cannot find module 'underscore'
+    at Function.Module._resolveFilename (module.js:338:15)
+    at Function.Module._load (module.js:280:25)
+    at Module.require (module.js:364:17)
+    at require (module.js:380:17)
+    at Object.<anonymous> (/Users/igorkroitor/pk/node_modules/useless/useless.js:15:9)
+    at Module._compile (module.js:456:26)
+    at Object.Module._extensions..js (module.js:474:10)
+    at Module.load (module.js:356:32)
+    at Function.Module._load (module.js:312:12)
+    at Module.require (module.js:364:17)
+```
+Это значит, что надо выполнить установку зависимостей заново:
+```bash
+npm update && npm install
+```
 ## Запуск на удалённом сервере
 
 Запуск, перезапуск и остановка node-сервера на удалённом хосте осуществляется с помощью `rc`-скриптов. Сначала запускается `mongod` (от имени `root`):
