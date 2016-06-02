@@ -124,7 +124,7 @@ mbp:pk igorkroitor$ node --version
 v0.10.32
 ```
 
-Значит, надо скачать и установить последнюю версию node для разработчиков с [сайта nodejs.org](https://nodejs.org/)
+Значит, надо скачать и установить последнюю версию node для разработчиков с [сайта nodejs.org](https://nodejs.org/) не ниже major version 6.
 
 ## Запуск на удалённом сервере
 
