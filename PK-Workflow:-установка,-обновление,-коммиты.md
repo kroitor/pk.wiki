@@ -98,6 +98,32 @@ Error: Cannot find module 'underscore'
 ```bash
 npm update && npm install
 ```
+
+Если вываливается такая ошибка:
+```
+mbp:pk igorkroitor$ node pk.js
+
+/Users/igorkroitor/pk/node_modules/useless/base/tier0/stdlib.js:75
+                                                     for (var x of set) { out.
+                                                                ^^
+SyntaxError: Unexpected identifier
+    at Module._compile (module.js:439:25)
+    at Object.Module._extensions..js (module.js:474:10)
+    at Module.load (module.js:356:32)
+    at Function.Module._load (module.js:312:12)
+    at Module.require (module.js:364:17)
+    at require (module.js:380:17)
+    at Object.<anonymous> (/Users/igorkroitor/pk/node_modules/useless/useless.js:56:5)
+    at Module._compile (module.js:456:26)
+    at Object.Module._extensions..js (module.js:474:10)
+    at Module.load (module.js:356:32)
+
+mbp:pk igorkroitor$ node --version
+v0.10.32
+```
+
+Значит, надо скачать и установить последнюю версию node для разработчиков с [сайта nodejs.org](https://nodejs.org/)
+
 ## Запуск на удалённом сервере
 
 Запуск, перезапуск и остановка node-сервера на удалённом хосте осуществляется с помощью `rc`-скриптов. Сначала запускается `mongod` (от имени `root`):
