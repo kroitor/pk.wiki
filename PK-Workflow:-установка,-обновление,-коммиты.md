@@ -126,7 +126,25 @@ v0.10.32
 
 Значит, надо скачать и установить последнюю версию node для разработчиков с [сайта nodejs.org](https://nodejs.org/) не ниже major version 6.
 
-Если в процессе запуска node жалуется на то, что не может найти libiconv, надо выполнить установку libiconv под node глобально с ключом -g:
+Если в процессе запуска node жалуется на то, что не может найти глобальные субмодули, типа, libiconv:
+```/Users/igorkroitor/pk/node_modules/useless/base/uncaught.js:30
+            throw e } }
+            ^
+
+Error: Cannot find module '../build/Debug/iconv.node' [re-thrown by a hook]
+    at Function.Module._resolveFilename (module.js:440:15)
+    at Function.Module._load (module.js:388:25)
+    at Module.require (module.js:468:17)
+    at require (internal/module.js:20:19)
+    at Object.<anonymous> (/Users/igorkroitor/pk/node_modules/iconv/lib/iconv.js:29:14)
+    at Module._compile (module.js:541:32)
+    at Object.Module._extensions..js (module.js:550:10)
+    at Module.load (module.js:458:32)
+    at tryModuleLoad (module.js:417:12)
+    at Function.Module._load (module.js:409:3)
+```
+
+Это значит, надо выполнить установку libiconv под node глобально с ключом -g:
 ```
 sudo npm install iconv -g
 ```
