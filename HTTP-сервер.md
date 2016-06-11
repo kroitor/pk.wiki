@@ -96,7 +96,7 @@ $singleton (Component, {
     ],
 ```
 
-Вы можете добавлять свои traits подобным образом:
+Вы можете определять свои traits подобным образом:
 
 ```javascript
 // example_trait.js
