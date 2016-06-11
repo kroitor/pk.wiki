@@ -96,9 +96,11 @@ $singleton (Component, {
     ],
 ```
 
-Вы можете добавлять свои traits подобным образом. Пример определения trait (файл `example_trait.js`):
+Вы можете добавлять свои traits подобным образом:
 
 ```javascript
+// example_trait.js
+
 module.exports = $trait ({
     
     api: function () {
