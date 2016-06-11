@@ -56,7 +56,7 @@ $singleton (Component, {
     'api': {
         'foo': {
             'bar': ... // api/foo/bar
-            'baz': ...  // api/foo/baz
+            'baz': ... // api/foo/baz
         },
     },
     'api/foo/qux': ... // api/foo/qux
