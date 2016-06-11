@@ -55,11 +55,11 @@ $singleton (Component, {
 ```javascript
     'api': {
         'foo': {
-            'bar': { ... }, // api/foo/bar
-            'baz': { ... }  // api/foo/baz
+            'bar': ... // api/foo/bar
+            'baz': ...  // api/foo/baz
         },
     },
-    'api/foo/qux': { ... } // api/foo/qux
+    'api/foo/qux': ... // api/foo/qux
 ```
 
 Параметры:
