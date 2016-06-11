@@ -65,7 +65,7 @@ $singleton (Component, {
 Параметры:
 
 ```javascript
-    'static/:file': this.file ('./static')
+    'foo/:bar/:baz': () => { log ($env.bar, $env.baz) }
 ```
 
 # Инициализация
