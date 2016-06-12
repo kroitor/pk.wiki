@@ -420,5 +420,5 @@ this.watchDirectory ('/usr/local/www/my-source-too', this.onSourceChange)
 
 1. `noSupervisor` — приложение запущено с флагом `no-supervisor`
 2. `supervisor` – мастер-процесс
-3. `spawnedBySupervisor` – процесс, запущенный супервайзором
-4. `respawnedBecauseCodeChange` – процесс, перезапущенный супервайзором из-за изменений в коде
+3. `spawnedBySupervisor` – дочерний процесс
+4. `respawnedBecauseCodeChange` – процесс, перезапущенный из-за изменений в коде
