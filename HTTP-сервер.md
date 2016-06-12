@@ -342,7 +342,7 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 
 Загруженный файл сохраняется во временную папку и результат возвращается как путь к загруженному файлу.
 
-### file
+### file (path)
 
 Генерирует функцию, отправляющую указанный файл клиенту:
 
@@ -356,7 +356,7 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 'static/:file': this.file ('./static')
 ```
 
-### redirect
+### redirect (to)
 
 Сгенерировать редирект можно вызовом метода объекта **$http**:
 
@@ -370,7 +370,7 @@ $http.redirect ('/')
 'api/drop-db': [this.dropDb, this.redirect ('/')]
 ```
 
-### allowOrigin
+### allowOrigin (pattern)
 
 Устанавливает хедер `Access-Control-Allow-Origin` для CORS-enabled запросов:
 
