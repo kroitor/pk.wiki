@@ -344,7 +344,7 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 
 ### file
 
-Отправляет указанный файл клиенту:
+Генерирует функцию, отправляющую указанный файл клиенту:
 
 ```javascript
 'file.js': this.file ('./static/file.js')
