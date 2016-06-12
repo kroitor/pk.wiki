@@ -315,7 +315,7 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 
 Трейт `http` предоставляет несколько функций, реализующих распространённые паттерны обработки запросов.
 
-### this.receiveJSON
+### receiveJSON
 
 Делает буквально следующее:
 
@@ -332,17 +332,31 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 'api/login': [this.receiveJSON, data => { if (data.login && data.email) { ... } }]
 ```
 
-### this.receiveForm
+### receiveForm
 
 Принимает данные в формате `key=value&key2=value2&...`, возвращая JSON-объект с разобранными ключами и значениями.
 
-### this.receiveFile
+### receiveFile
 
 Принимает файл в виде бинарного блоба. Должен быть установлен заголовок `X-File-Size` (размер в байтах). Заголовок `Content-Type` должен быть установлен в `binary/octet-stream`. Максимальный принимаемый размер задается переменной конфига `maxFileSize`.
 
 Загруженный файл сохраняется во временную папку и результат возвращается как путь к загруженному файлу.
 
-### Редирект
+### file
+
+Отправляет указанный файл клиенту:
+
+```javascript
+'file.js': this.file ('./static/file.js')
+```
+
+Поддерживает параметры в схеме, с помощью которых можно указать папку, файлы из которой будут доступны по определенному паттерну URL:
+
+```javascript
+'static/:file': this.file ('./static')
+```
+
+### redirect
 
 Сгенерировать редирект можно вызовом метода объекта **$http**:
 
@@ -356,7 +370,7 @@ $http.redirect ('/')
 'api/drop-db': [this.dropDb, this.redirect ('/')]
 ```
 
-### this.allowOrigin
+### allowOrigin
 
 Устанавливает хедер `Access-Control-Allow-Origin` для CORS-enabled запросов:
 
