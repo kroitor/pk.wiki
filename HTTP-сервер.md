@@ -154,7 +154,7 @@ module.exports = $trait ({
 Параметры:
 
 ```javascript
-    'foo/:bar/:baz': () => { log ($env.bar, $env.baz) }
+'echo/:firstname/:lastname': () => 'Hello' + $env.firstname + $env.lastname
 ```
 
 # [useless/server/config](https://github.com/xpl/useless/blob/master/server/config.js)
@@ -310,7 +310,7 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 Значения параметров, заданных в схеме роутера URLов, попадают в этот объект:
 
 ```javascript
-'echo/:firstname/:lastname': () => 'Hello' + $env.firstname + $env.lastname }
+'echo/:firstname/:lastname': () => 'Hello' + $env.firstname + $env.lastname
 ```
 
 ## Примитивы обработки запросов
