@@ -88,7 +88,7 @@ module.exports = $trait ({
 
 Далее речь пойдет о каждом из этих трейтов в отдельности:
 
-# useless/server/api
+# [useless/server/api](https://github.com/xpl/useless/blob/master/server/api.js)
 
 Реализует механизм роутинга урлов. Подключается автоматически, при использовании трейта `http`. Метод, в котором определяется, каким урлам какие методы соответствуют, называется `api`:
 
@@ -155,7 +155,7 @@ module.exports = $trait ({
     'foo/:bar/:baz': () => { log ($env.bar, $env.baz) }
 ```
 
-# useless/server/config
+# [useless/server/config](https://github.com/xpl/useless/blob/master/server/config.js)
 
 Менеджит persistence файла `config.json`. В этом файле хранятся machine-specific настройки сервера — такие, которые могут отличаться в зависимости от того, где развернут сервер. По этой причине этот файл не лежит в git-репозитории — потому что его содержимое меняется произвольно на разных сетапах, и это вызывало бы проблемы при коммитах.
 
@@ -187,7 +187,7 @@ module.exports = $trait ({
      "serverName": "my-useless-server.lol" }
 ```
 
-# useless/server/http
+# [useless/server/http](https://github.com/xpl/useless/blob/master/server/http.js)
 
 Собственно, сам HTTP сервер. Занимается он матчингом урлов соответствующим обработчикам и их вызовом в контексте подсистемы `Androgene`, о назначении которой можно [почитать по ссылке](https://github.com/kroitor/pk/wiki/%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F-%D1%85%D1%83%D0%B9%D0%BD%D1%8F).
 
@@ -378,7 +378,7 @@ $http.redirect ('/')
 [this.allowOrigin ('*'), ...]
 ```
 
-# useless/server/supervisor
+# [useless/server/supervisor](https://github.com/xpl/useless/blob/master/server/supervisor.js)
 
 При подключении этого трейта, приложение обретет возможность авто-перезапуска при ошибках и при изменениях в исходном коде. Плюс такого подхода, по сравнению с внешними инструментами (типа `nodemon` или `supervisor`) в минималистичности и полном программном контроле над механизмом перезапуска.
 
@@ -422,3 +422,29 @@ this.watchDirectory ('/usr/local/www/my-source-too', this.onSourceChange)
 2. `supervisor` – мастер-процесс
 3. `spawnedBySupervisor` – дочерний процесс
 4. `respawnedBecauseCodeChange` – процесс, перезапущенный из-за изменений в коде
+
+# [useless/server/exceptions](https://github.com/xpl/useless/blob/master/server/exceptions.js)
+
+Подменяет дефолтный принтер исключений на кастомный, выводящий эксепшены в человеко-читаемом виде со строками кода:
+
+![картинка](https://raw.githubusercontent.com/xpl/useless/master/example/img/callstack2.png)
+
+# [useless/server/templating](https://github.com/xpl/useless/blob/master/server/templating.js)
+
+TBD
+
+# [useless/server/uploads](https://github.com/xpl/useless/blob/master/server/uploads.js)
+
+TBD
+
+# [useless/server/deploy](https://github.com/xpl/useless/blob/master/server/deploy.js)
+
+TBD
+
+# [useless/server/devtools](https://github.com/xpl/useless/blob/master/server/devtools.js)
+
+TBD
+
+# [useless/server/args](https://github.com/xpl/useless/blob/master/server/args.js)
+
+TBD
