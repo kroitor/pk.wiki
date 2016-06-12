@@ -322,10 +322,10 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 Делает буквально следующее:
 
 ```javascript
-    receiveJSON: function () {
-                    return $http.receiveData ()       // принимает данные с клиента
-                                .then (log.ii)        // выводит их в лог жирным синим текстом
-                                .then (JSON.parse) }, // парсит данные как JSON
+receiveJSON: function () {
+                return $http.receiveData ()       // принимает данные с клиента
+                            .then (log.ii)        // выводит их в лог жирным синим текстом
+                            .then (JSON.parse) }, // парсит данные как JSON
 ```
 
 Пример использования:
