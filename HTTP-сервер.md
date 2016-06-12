@@ -287,7 +287,5 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 Значения параметров, заданных в схеме роутера URLов, попадают в этот объект:
 
 ```javascript
-api: function () {
-          return { 'echo/:firstname/:lastname': () => 'Hello' + $env.firstname + $env.lastname }
-     }
+'echo/:firstname/:lastname': () => 'Hello' + $env.firstname + $env.lastname }
 ```
