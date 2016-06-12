@@ -418,7 +418,7 @@ this.watchDirectory ('/usr/local/www/my-source-too', this.onSourceChange)
 
 Проверив это поле, можно узнать положение текущего процесса в стейт-машине supervisor'а. Оно может принимать следующие строковые значения:
 
-1. `noSupervisor` — приложение запущено с флагом no-supervisor, т.е. с выключенным супервайзором
+1. `noSupervisor` — приложение запущено с флагом `no-supervisor`
 2. `supervisor` – мастер-процесс
 3. `spawnedBySupervisor` – процесс, запущенный супервайзором
 4. `respawnedBecauseCodeChange` – процесс, перезапущенный супервайзором из-за изменений в коде
