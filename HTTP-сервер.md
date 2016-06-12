@@ -260,7 +260,7 @@ throw $http.NotFoundError
 
 ![картинка](http://wtf.jpg.wtf/79/c3/1465691059-79c34c51af23c7cf2dcb59f842cb17aa.png)
 
-### `/api/` routes
+## `/api/` routes
 
 Урлы, начинающиеся с `/api/` обладают дополнительной семантикой интерпретации возвращаемого значения. Все возвращаемые объекты заворачиваются в следующий JSON-конструкт:
 
@@ -299,3 +299,4 @@ $env = { foo: 'bar' } // то же самое как _.extend ($env, { foo: 'bar
 ```javascript
 'echo/:firstname/:lastname': () => 'Hello' + $env.firstname + $env.lastname }
 ```
+
