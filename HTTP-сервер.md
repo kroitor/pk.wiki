@@ -429,6 +429,26 @@ this.watchDirectory ('/usr/local/www/my-source-too', this.onSourceChange)
 3. `spawnedBySupervisor` – дочерний процесс
 4. `respawnedBecauseCodeChange` – процесс, перезапущенный из-за изменений в коде
 
+# [useless/server/ipc](https://github.com/xpl/useless/blob/master/server/ipc.js)
+
+Позволяет осущесвлять IPC (interprocess communication) между главным и дочерним процессом, при использовании с трейтом `supervisor`, путем маршаллинга вызовов методов, помеченных особым тегом `$callableFromMasterProcess`.
+
+Пример использования (в [`templating.js`](https://github.com/xpl/useless/blob/master/server/templating.js)):
+
+```javascript
+    shouldRestartOnSourceChange: function (action, file, yes, no) {
+                                    if (file.contains (this.templatesDir)) {
+                                        this.resetTemplateCache () // calls from master to child
+                                        no () } },
+
+    resetTemplateCache: $callableFromMasterProcess (function () {
+                                                        this.compiledTemplate.cache = {} }),
+```
+
+Поскольку метод `shouldRestartOnSourceChange` вызывается в главном процессе, простой вызов метода `resetTemplateCache` никак не повлиял бы на кэш шаблонов в дочернем процессе, в котором запущен HTTP-сервер. Но макрос `$callableFromMasterProcess` добавляет этому методу маршаллинг, пробрасывая вызов с помощью системных функций Node `child_process.send` и `process.on ('message', ..)`.
+
+При использовании этой функции следует учесть, что в качестве аргументов пробрасываются только простые JSON-структуры, а возвращаемое значение и вовсе не поддерживается (хотя с помощью _Promise_ его маршаллинг можно было бы реализовать).
+
 # [useless/server/exceptions](https://github.com/xpl/useless/blob/master/server/exceptions.js)
 
 Подменяет дефолтный принтер исключений на кастомный, выводящий эксепшены в человеко-читаемом виде со строками кода:
