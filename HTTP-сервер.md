@@ -431,25 +431,7 @@ this.watchDirectory ('/usr/local/www/my-source-too', this.onSourceChange)
 
 # [useless/server/ipc](https://github.com/xpl/useless/blob/master/server/ipc.js)
 
-Позволяет осуществлять IPC (interprocess communication) между главным и дочерним процессом, при использовании с трейтом `supervisor`, путем маршаллинга вызовов методов, помеченных особым тегом `$callableFromMasterProcess`.
-
-Пример использования из [`templating.js`](https://github.com/xpl/useless/blob/master/server/templating.js)). Тут мы хотим при изменении в файлах шаблонов сбрасывать кэш шаблонов, не перезапуская весь сервер:
-
-```javascript
-shouldRestartOnSourceChange: function (action, file, yes, no) {
-                                if (file.contains (this.templatesDir)) {
-                                    this.resetTemplateCache () // сбросить кэш
-                                    no () } },
-```
-
-Проблема в том, что метод `resetTemplateCache` должен вызываться в дочернем процессе, поскольку там запущен HTTP-сервер. Но метод `shouldRestartOnSourceChange` вызывается не в дочернем процессе, а в главном (осуществляющем надзор за файловой системой). Чтобы решить эту проблему, существует макрос `$callableFromMasterProcess`, добавляющий этому методу маршаллинг, пробрасывая вызов с помощью системных функций Node `child_process.send` и `process.on ('message', ..)`:
-
-```javascript
-resetTemplateCache: $callableFromMasterProcess (function () {
-                                                    this.compiledTemplate.cache = {} }),
-```
-
-При использовании этой функции следует учесть, что в качестве аргументов пробрасываются только простые JSON-структуры, а возвращаемое значение и вовсе не поддерживается – хотя с помощью _Promise_ его маршаллинг можно было бы реализовать. По хорошему, следовало бы сам метод `shouldRestartOnSourceChange` вызывать в дочерних процессах, и в будущем именно так это и будет реализовано.
+Позволяет осуществлять IPC (interprocess communication) между главным и дочерним процессом, при использовании с трейтом `supervisor`, путем маршаллинга вызовов методов, помеченных особым тегом `$callableFromMasterProcess`. Поддерживается маршаллинг аргументов (только простые JSON-объекты и примитивные типы) и возвращаемого значения (с помощью _Promise_).
 
 # [useless/server/exceptions](https://github.com/xpl/useless/blob/master/server/exceptions.js)
 
