@@ -13,8 +13,8 @@
     100% { opacity: 0; display: none; }
 }
 
-callback-form[visible] { animation: dialog-appear 0.25s ease-in-out; }
-callback-form:not([visible]) { animation: dialog-disappear 0.25s ease-in-out; animation-fill-mode: forwards; }
+#my-dialog[visible]       { animation: dialog-appear 0.25s ease-in-out; }
+#my-dialog:not([visible]) { animation: dialog-disappear 0.25s ease-in-out; animation-fill-mode: forwards; }
 ```
 
 Фишка в том, что `animation-fill-mode: forwards` позволяет сохранить нам состояние `display: none` после завершения анимации, не прибегая к JavaScript для этого.
