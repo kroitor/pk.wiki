@@ -152,7 +152,7 @@ view.label.value // '11 persons'
 
 # Roadmap
 
-В настоящий момент все это реализовано как proof-of-concept, исходный код и тесты можно посмотреть в [`Channel.js`](https://github.com/xpl/useless/blob/master/base/Channel.js). Использовать в реальном коде это не рекомендуется.
+В настоящий момент все это реализовано как proof-of-concept, исходный код и тесты можно посмотреть в [`Channel.js`](https://github.com/xpl/useless/blob/master/base/Channel.js).
 
 В будущем это полностью заменит примитивы `_.observable` / `_.barrier` / `_.trigger`. В идеале хотелось бы полностью отказаться от абстракции Component, реализовав его функциональность с помощью макросов и $traits. Но чтобы это произошло, нужно решить ряд очень важных проблем:
 
