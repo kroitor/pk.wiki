@@ -64,7 +64,7 @@ PersonsList = $extends (Component, {
 
 При этом конструкторе происходило условно следующее:
 
-```
+```javascript
 this.numPersonsChange = _.observable (666)
 _.defineProperty (this, 'numPersons', {
    get: () => this.numPersonsChange.value,
