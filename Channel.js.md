@@ -136,7 +136,7 @@ view.label.state       // 'pending'
 
 Операция присваивания создает связь между каналами:
 
-```
+```javascript
 view.label = model.numPersons.then (x => x + ' persons')
 
 view.label.value // '10 persons'
@@ -144,7 +144,7 @@ view.label.value // '10 persons'
 
 Присваивание к константе обновляет значение, проталкивая его по цепочке зависимостей:
 
-```
+```javascript
 model.numPersons = 11
     
 view.label.value // '11 persons'
