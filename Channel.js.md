@@ -50,7 +50,7 @@ this.predicate = __.reduce (_.pluck (this.filters, 'predicate'), _.and)
 
 # $channel
 
-Подобно тому, как `_.observable` примитив был представлен на уровне компонентной модели как [`$observableProperty`](https://github.com/xpl/useless/wiki/%24component#observableproperty), **$channel** реализует подобное для каналов.
+Подобно тому, как `_.observable` примитив был представлен на уровне компонентной модели как [`$observableProperty`](https://github.com/xpl/useless/wiki/%24component#observableproperty), **$channel** реализует подобное для каналов. Но несколько иначе.
 
 ## Прекурсор
 
