@@ -1,6 +1,6 @@
 # Прекурсор
 
-Работая над переносом нашей кодовой базы с коллбеков на Promises, я заметил, что промисы интерфейсно очень похожи на [FRP](https://en.wikipedia.org/wiki/Functional_reactive_programming)-примитивы из [`stream.js`](https://github.com/xpl/useless/blob/master/base/dynamic/stream.js). К примеру, вот код, который у нас сейчас описывает общий предикат фильтров корзины, построенный с помощью примитива `_.observable`:
+Работая над переносом нашей кодовой базы с коллбеков на Promises, я заметил, что промисы интерфейсно очень похожи на [FRP](https://en.wikipedia.org/wiki/Functional_reactive_programming)-примитивы из [`stream.js`](https://github.com/xpl/useless/blob/master/base/dynamic/stream.js). К примеру, вот код, который у нас сейчас описывает предикат фильтров корзины, построенный с помощью примитива `_.observable`:
 
 ```javascript
 this.predicate =
