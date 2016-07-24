@@ -75,9 +75,9 @@ _.defineProperty (this, 'numPersons', {
 То есть, создавался экземпляр `_.observable` и дополнительное свойство-интерфейс к нему:
 
 ```javascript
-m = new PersonsList ({ numPersons: 10 }) // инициализация из конструктора
-m.numPersonsChange (x => ...)            // подписка на _.observable
-m.numPersons = 8
+p = new PersonsList ({ numPersons: 10 }) // инициализация из конструктора
+p.numPersonsChange (x => ...)            // подписка на _.observable
+p.numPersons = 8
 ```
 
 Все это зарекомендовало себя далеко не с лучшей стороны...
