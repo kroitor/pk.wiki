@@ -15,7 +15,7 @@ count: $observableProperty (function (x) {
 this.dom.toggleAttribute ('empty', this.count.then (x => x === 0))
 ```
 
-Собственно, [Channel](https://github.com/kroitor/pk/wiki/Channel.js) это такая штука и есть. К сожалению, сейчас он не поддерживается толком в компонентах. Поэтому пока приходится работать со старыми observables. В частности, реализованы метод `$toggleAttribute`, принимающий экземпляр `_.observable`:
+Собственно, [Channel](https://github.com/kroitor/pk/wiki/Channel.js) это такая штука и есть. К сожалению, сейчас он не поддерживается толком в компонентах. Поэтому пока приходится работать со старыми observables. В частности, реализован метод `$toggleAttribute`, принимающий экземпляр `_.observable`:
 
 ```javascript
 this.dom.$toggleAttribute ('empty', this.countChange.then (x => x === 0))
