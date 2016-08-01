@@ -166,7 +166,9 @@ this.mouseMoved = _.trigger ()
 
 ```javascript
 Focusable = $trait ({
+
     focused: $observable (false), // создаст this.focused = _.observable (false)
+    
     ...
 })
 
@@ -175,6 +177,7 @@ View = $component ({
     $traits: [Focusable]
 
     focused: function (yes) { ... } // сделает this.focused (yes => ...)
+
     ...
 })
 ```
