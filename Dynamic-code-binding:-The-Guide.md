@@ -206,7 +206,7 @@ View = $component ({
 
 ```javascript
 new View ({
-   mousePosition: function (x, y) { ... }
+   mousePosition: function (pt) { ... }
 })
 ```
 
