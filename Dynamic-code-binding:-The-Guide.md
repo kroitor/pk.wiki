@@ -171,7 +171,8 @@ Focusable = $trait ({
 })
 
 View = $component ({
-    $traits: [Focusable, ...]
+
+    $traits: [Focusable]
 
     focused: function (yes) { ... } // сделает this.focused (yes => ...)
     ...
