@@ -75,7 +75,7 @@ const O = Object // в начале файла
 К слову, новые функции в `Object` заменяют нам `_.extend`, `_.keys`, `_.values` и `_.pairs`: это `O.assign`, `O.keys`, `O.values` и `O.entries`, соответственно. К сожалению последние два это ES7, и не поддерживаются во многих браузерах (и даже в Node) — поэтому мне пришлось сделать полифилл, который добавляет эту функциональность: [es7-object-polyfill](https://github.com/xpl/es7-object-polyfill) (я просто скопипастил референсную имплементацию из proposal стандарта). Использовать его можно так:
 
 ```javascript
-const O = require ('es7-object-polyfill')
+const O = require ('es7-object-polyfill') // возвращает Object
 
 ...
 
