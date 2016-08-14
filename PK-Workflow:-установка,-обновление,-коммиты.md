@@ -171,12 +171,12 @@ Starting mongod.
 ```bash
 $ sudo /usr/local/etc/rc.d/mongod restart
 Stopping mongod.
-Waiting for PIDS: ....
+Waiting for PIDS: ...
 Starting mongod.
 
-# /usr/local/etc/rc.d/mongod stop
+$ sudo /usr/local/etc/rc.d/mongod stop
 Stopping mongod.
-Waiting for PIDS: ....
+Waiting for PIDS: ...
 ```
 
 Перед самым первым запуском `mongod` необходимо добавить следующий параметр в файл `/etc/rc.conf`:
