@@ -207,7 +207,7 @@ pk_folder="/usr/local/www/pk2"
 pk_script="pk.js"
 pk_user="www"
 pk_group="www"
-pk_output="/usr/local/www/pk2/logs/pk.log"
+pk_output="/usr/local/www/pk2/pk.log"
 ```
 
 Опциональный параметр `pk_output` специализирует файл вывода лога. Если он отсутствует, лог будет выводиться в файл `/usr/local/www/pk2/pk.log`.
@@ -219,16 +219,33 @@ pk_output="/usr/local/www/pk2/logs/pk.log"
 Команды для запуска, перезапуска и остановки выглядят аналогично:
 
 ```bash
-$ /usr/local/etc/rc.d/pk start
+$ sudo /usr/local/etc/rc.d/pk start
 Starting pk.
 
-$ /usr/local/etc/rc.d/pk restart
+$ sudo /usr/local/etc/rc.d/pk restart
 Stopping pk.
 Waiting for PIDS: ....
 Starting pk.
 
-$ /usr/local/etc/rc.d/pk stop
+$ sudo /usr/local/etc/rc.d/pk stop
 Stopping pk.
 Waiting for PIDS: ....
+```
 
+Для того, чтобы остановить сервер, обновить репозиторий и затем заново перезапустить сервер предусмотрена команда `update`:
+
+```bash
+$ sudo /usr/local/etc/rc.d/pk update
+Stopping pk.
+Waiting for PIDS: ...
+/usr/local/www/pk2
+Already on 'master'
+Your branch is up-to-date with 'origin/master'.
+Already up-to-date.
+Entering 'node_modules/as-table'
+Entering 'node_modules/es7-object-polyfill'
+Entering 'node_modules/string.ify'
+Entering 'node_modules/useless'
+Entering 'node_modules/wyg'
+Starting pk.
 ```
