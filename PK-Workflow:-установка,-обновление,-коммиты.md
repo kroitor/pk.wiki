@@ -57,7 +57,12 @@ npm update
 
 ```bash
 ./update.sh
+Already on 'master'
+Your branch is up-to-date with 'origin/master'.
+Already up-to-date.
 ```
+
+В зависимости от состояния локального репозитория вывод скрипта `update.sh` может варьироваться.
 
 ## Скачивание свежей БД с сервера
 
@@ -70,6 +75,8 @@ Fetching /usr/local/www/pk/president.database to president.database
 /usr/local/www/pk/president.database                                                                                     100%   67MB   9.6MB/s   00:07    
 mbp:pk igorkroitor$ 
 ```
+
+Этот скрипт можно запускать в паре перед скриптом обновления дерева кода командой `./db.sh && ./update.sh`.
 
 ## Запуск в локальном терминале
 
