@@ -59,6 +59,18 @@ npm update
 ./update.sh
 ```
 
+## Скачивание свежей версии базы данных с основного сервера
+
+Скачивание при наличии сертификатов выполняется скриптом `./db.sh` в корне папки с проектом (сертификаты установлены у всех разработчиков в команде):
+
+```bash
+mbp:pk igorkroitor$ ./db.sh 
+Connected to pk.kroitor.com.
+Fetching /usr/local/www/pk/president.database to president.database
+/usr/local/www/pk/president.database                                                                                     100%   67MB   9.6MB/s   00:07    
+mbp:pk igorkroitor$ 
+```
+
 ## Запуск в локальном терминале
 
 Сначала надо запустить mongodb (он должен крутиться на локалхосте на 27017 порту). Для MacOS это делается ручным запуском демона `mongod` (ему надо указать папку с базами данных):
