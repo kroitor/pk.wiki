@@ -3,6 +3,7 @@
 1. Добавить в локальный `config.json` следующие параметры:
 
 ```json
+                   "developer":    true,
         "mirrorProductionData":    true,
   "mirrorProductionServerName":   "pk.management",
        "mirrorProductionEmail":   "<email>",
