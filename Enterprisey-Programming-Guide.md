@@ -244,7 +244,7 @@ this.doLogout ()
 
 ## this.newEntity
 
-Создаёт новый элемент в коллекции. Возвращает структуру `{ entity, changes }` — для совместимости с `this.modifyEntity`. Семантика у неё такая же.
+Создаёт новый элемент в коллекции. Возвращает структуру `{ entity, changes }` — для совместимости с `this.updateEntity`. Семантика у неё такая же.
 
 ```javascript
     this.newEntity ('news', { title: 'Good news everyone!', date: Date.now () })
@@ -253,4 +253,17 @@ this.doLogout ()
 ```
 ```javascript
    'api/news/create': { post: [this.receiveJSON, this.newEntity.$ ('news')] }
+```
+
+## this.deleteEntity
+
+Удаляет элемент с заданным `id` из коллекции, выбрасывая исключение, если такой элемент найти не удалось. Возвращает то же, что и методы `this.updateEntity` / `this.newEntity`:
+
+```javascript
+    this.deleteEntity ('news', 'd41d8cd98f00b204e9800998ecf8427e')
+        .then (({ entity, changes }) => /* удача */)
+        .catch (e => /* какая-то ошибка */)
+```
+```javascript
+   'api/news/:id/delete': { post: this.deleteEntity.$ ('news') }
 ```
