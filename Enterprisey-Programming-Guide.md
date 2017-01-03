@@ -215,12 +215,12 @@ this.doLogout ()
     'usersByEmail/:email': this.findEntityById ('user', 'email')
 ```
 
-## this.modifyEntity
+## this.updateEntity
 
-Редактирует существующий элемент в коллекции:
+Редактирует существующий элемент в коллекции, выбрасывая исключение, если элемент с указанным `id` не существует:
 
 ```javascript
-    this.modifyEntity ('news', { title: 'Good news everyone!' }, 'd41d8cd98f00b204e9800998ecf8427e')
+    this.updateEntity ('news', { title: 'Good news everyone!' }, 'd41d8cd98f00b204e9800998ecf8427e')
         .then (({ entity, changes }) => /* удача */)
         .catch (e => /* какая-то ошибка */)
 ```
