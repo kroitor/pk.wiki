@@ -210,12 +210,13 @@ this.doLogout ()
         .catch (e => /* пользователь не найден */)
 ```
 
-Если последний параметр `id` не указан, то он будет взят из `$env.id`, что делает возможным использование этого метода в качестве цепочечного обработчика, без явного протаскивания параметра:
+Если последний параметр `id` не указан, то он будет взят из `$env.id`, что делает возможным использование этого метода в качестве цепочечного обработчика, без явного протаскивания параметра. Это свойство справедливо также и для многих других описанных далее методов. Пример:
 
 ```javascript
     'api/news/:id':       this.findEntityById.$ ('news')
 //  'api/news/:id': id => this.findEntityById   ('news', id /* или $env.id */)
 ```
+
 
 ## this.findEntity
 
@@ -243,7 +244,7 @@ this.doLogout ()
         .catch (e => /* какая-то ошибка */)
 ```
 ```javascript
-   'api/news/:id/edit': { post: [this.receiveJSON, this.updateEntity.$ ('news')] }
+   'api/news/:id/edit': { post: [this.receiveJSON, this.updateEntity.$ ('news')] } // неявная передача id
 ```
 
 Возвращает следующую структуру (она одинакова для всех CRUD-методов):
@@ -281,7 +282,7 @@ this.doLogout ()
         .catch (e => /* какая-то ошибка */)
 ```
 ```javascript
-   'api/news/create': { post: [this.receiveJSON, this.newEntity.$ ('news')] }
+   'api/news/create': { post: [this.receiveJSON, this.newEntity.$ ('news')] } // неявная передача id
 ```
 
 ## this.deleteEntity
@@ -294,5 +295,5 @@ this.doLogout ()
         .catch (e => /* какая-то ошибка */)
 ```
 ```javascript
-   'api/news/:id/delete': { post: this.deleteEntity.$ ('news') }
+   'api/news/:id/delete': { post: this.deleteEntity.$ ('news') } // неявная передача id
 ```
