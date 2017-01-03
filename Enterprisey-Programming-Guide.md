@@ -164,10 +164,10 @@ this.doLogout ()
 Сгенерирует следующие ендпойнты (по умолчанию доступные только для админов):
 
 ```javascript
-'api/news':              { get: /* read (all) */,   post: /* create */ },
-'api/news/:id':          { get: /* read */,         post: /* update */ },
-'api/news/:id/delete':   {                          post: /* delete */ },
-'api/news/query/@query': { get: /* custom query */, post: /* custom query */ }
+    'api/news':              { get: /* read (all) */,   post: /* create */ },
+    'api/news/:id':          { get: /* read */,         post: /* update */ },
+    'api/news/:id/delete':   {                          post: /* delete */ },
+    'api/news/query/@query': { get: /* custom query */, post: /* custom query */ }
 ```
 
 В _create_ и _update_ обработчики должен приходить JSON `{ changes: { ... } }`, где `changes` будет передано в `this.newEntity` или `this.updateEntity` соответственно.
