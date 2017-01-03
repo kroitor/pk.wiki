@@ -342,16 +342,24 @@
 
 # this.counters._&lt;counterName&gt;_
 
-Удобный API для работы с системной коллекцией `counters` (см. `server/counters.js` за определением). Обращение к несуществующему счетчику создаёт его, установив значение в 0 — это работает благодаря новому **JavaScript Proxy API**, позволяющему перехватывать обращения к свойствам:
+Удобный API для работы с системной коллекцией `counters` (см. `server/counters.js` за определением). Обращение к несуществующему счетчику создаёт его, установив значение в 0 — это работает благодаря новому **JavaScript Proxy API**, позволяющему перехватывать обращения к свойствам.
 
+Инкремент:
+
+```javascript
+    this.counters.registrationsCount.increment ().then (value => ...)
 ```
-    this.counters.registrationsCount.increment ().then (value => /* вернёт 1 */)
+
+Получение значения:
+
+```javascript
+    this.counters.registrationsCount.value ().then (value => ...)
 ```
-```
-    this.counters.registrationsCount.value ().then (value => /* текущее значение */)
-```
-```
-    this.counters.registrationsCount.setValue (0).then (value => /* вернёт 0 */)
+
+Установка значения:
+
+```javascript
+    this.counters.registrationsCount.setValue (0).then (value => ...)
 ```
 
 # this.db
