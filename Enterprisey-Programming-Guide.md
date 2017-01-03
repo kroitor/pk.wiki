@@ -155,6 +155,24 @@
 
 По поводу формата напишу чуть позже, это отдельная объемная тема...
 
+## _$collection_
+
+Мета-тег, позволяющий локально в серверных traits определять кусочки глобального объекта `Collections`:
+
+```javascript
+//  server/counters.js trait
+
+    counters: $collection ({
+
+        names: ['счетчик', 'счетчика', 'счетчиков', 'счетчик'],
+        nonPublic: true,
+        supressRemoting: true,
+        fields: {
+            n: { name: 'значение', type: 'number' }
+        }
+    })
+```
+
 ## this.collectionAPI
 
 Генерирует CRUD API для заданной коллекции. Пример:
