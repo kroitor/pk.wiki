@@ -135,7 +135,7 @@ this.doLogout ()
 
 ## Работа с коллекциями (бэкенд)
 
-### `this.collectionAPI (collectionName[, cfg])`
+### `this.collectionAPI`
 
 Генерирует CRUD API для заданной коллекции. Пример:
 
