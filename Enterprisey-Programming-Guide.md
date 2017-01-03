@@ -133,6 +133,31 @@ this.doLogout ()
 
 # Работа с коллекциями (бэкенд)
 
+## `this.allEntities`
+
+```javascript
+    'api/news': this.allEntities.$ ('news')
+```
+
+Возвращает все элементы коллекции.
+
+## `this.findEntityById`
+
+Поиск элемента в коллекции по id:
+
+```
+    this.findEntityById ('user', userId)
+        .then (user => ...)
+        .catch (e => /* пользователь не найден */)
+```
+
+Если параметр `id` не указан, он берётся из `$env.id`, что позволяет делать следующее:
+
+```javascript
+    'api/news/:id': this.findEntityById.$ ('news')
+//  'api/news/:id': id => this.findEntityById ('news', id /* или $env.id */)
+```
+
 ## `this.collectionAPI`
 
 Генерирует CRUD API для заданной коллекции. Пример:
