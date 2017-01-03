@@ -143,7 +143,7 @@ this.doLogout ()
 
 ## $global.Collections
 
-```
+```javascript
    $global.Collections = { ... }
 ```
 
