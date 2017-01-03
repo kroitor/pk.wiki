@@ -170,9 +170,9 @@ this.doLogout ()
     'api/news/query/@query': { get: /* custom query */, post: /* custom query */ }
 ```
 
-В _create_ и _update_ обработчики должен приходить JSON `{ changes: { ... } }`, где `changes` будет передано в `this.newEntity` или `this.updateEntity` соответственно.
+В _create_ и _update_ обработчики должен приходить JSON вида `{ changes: { ... } }`. Параметр `changes` будет передан в соответствующие CRUD-методы, описанные ниже.
 
-Можно переопределить обработчики:
+### Переопределение обработчиков:
 
 ```javascript
     'api/news': this.collectionAPI ('news', {
@@ -185,7 +185,7 @@ this.doLogout ()
                 })
 ```
 
-Можно встроиться в цепочку дефолтных обработчиков, указав _before_ / _after_ действия:
+### Встраивание в цепочку обработчиков
 
 ```javascript
     'api/news': this.collectionAPI ('news', {
@@ -197,8 +197,13 @@ this.doLogout ()
 
 ## this.allEntities
 
-Возвращает все элементы коллекции.
+Возвращает все элементы коллекции:
 
+```javascript
+   this.allEntities ('news')
+        .then (news => ...)
+        .catch (e => ...)
+```
 ```javascript
     'api/news': this.allEntities.$ ('news')
 ```
