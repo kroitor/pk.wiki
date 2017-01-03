@@ -57,7 +57,7 @@
 
 # Авторизация, идентификация, права доступа
 
-## `$env.who`
+## $env.who
 
 Текущий пользователь. Берётся из коллекции `users`. Может быть `undefined` — это значит, что пользователь не был определён. Такое может быть если:
 
@@ -68,7 +68,7 @@
 if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 ```
 
-## resolveUser
+## this.resolveUser
 
 ```javascript
    'some/thing': [this.resolveUser, who => ...]
@@ -78,7 +78,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 
 Если пользователя найти не удалось, возвращает `undefined` — но никаких ошибок при этом не выбрасывается. Если же вам нужно выбрасывать ошибку при неудаче (явно требуя логина) — см. следующую группу методов...
 
-## requireUser<br/>requireAdmin<br/>requireDeveloper
+## this.requireUser<br/>this.requireAdmin<br/>this.requireDeveloper
 
 ```javascript
    'needs/login':    [this.requireUser,      who => ...],
@@ -94,7 +94,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 
 3. **`this.requireDeveloper`**. Самый строгий модификатор — требует, чтобы пользователь был разработчиком системы (`$env.who.isAdmin && $env.who.isDeveloper`). Используйте для ограничения опасных API от случайного доступа обычных админов. К слову, все ныне созданные админы являются разработчиками — других пока не завезли... но это только на первых порах. 
 
-## isAdmin`<br/>isDeveloper
+## this.isAdmin`<br/>this.isDeveloper
 
 Удобный шорткат вместо `if ($env.who && $env.who.isAdmin) { ... }`. Недостаточно просто проверить `if ($env.who.isAdmin) { ... }` — переменная `$env.who` может быть не определена, и тогда ваша проверка обломается — вылетит эксепшен. Помните об этом — и пользуйтесь `this.isAdmin` для краткости, по возможности.
 
@@ -102,7 +102,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 if (this.isAdmin) { ... }
 ```
 
-## doLogin<br/>doLogout
+## this.doLogin<br/>this.doLogout
 
 Доступно «из коробки» в качестве следующих публичных HTTP API:
 
@@ -123,7 +123,7 @@ this.doLogin ({ email: 'foo', password: '12345' })
 this.doLogout ()
 ```
 
-## asServerHerself
+## this.asServerHerself
 
 Выполняет запрос от имени сервера. Вряд ли в прикладном коде вам это когда-либо понадобится — разве что для каких-нибудь одноразовых миграций/fixtures. Константа `this.serverHerself` должна быть определена в прикладном коде.
 
@@ -133,7 +133,7 @@ this.doLogout ()
 
 # Работа с коллекциями (бэкенд)
 
-## `this.allEntities`
+## this.allEntities
 
 Возвращает все элементы коллекции.
 
@@ -141,7 +141,7 @@ this.doLogout ()
     'api/news': this.allEntities.$ ('news')
 ```
 
-## `this.findEntityById`
+## this.findEntityById
 
 Поиск элемента в коллекции по id:
 
@@ -158,7 +158,7 @@ this.doLogout ()
 //  'api/news/:id': id => this.findEntityById ('news', id /* или $env.id */)
 ```
 
-## `this.collectionAPI`
+## this.collectionAPI
 
 Генерирует CRUD API для заданной коллекции. Пример:
 
