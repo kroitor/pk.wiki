@@ -33,24 +33,22 @@
 Почти весь функционал бэкенда реализован как chainable-методы, которые можно «врезать» в обработчики запросов, пример:
 
 ```javascript
-api () {
-   return {
       'lists/:id': [
           this.requireAdmin,
-          this.findEntityById.$ ('lists'), // $ здесь — удобный алиас для _.partial
+          this.findEntityById.$ ('lists'), // $ — удобный алиас для _.partial
           list => this.template ('list.html', { list: list })
-      ],
-   }
-}
+      ]
 ```
 
 Эта конструкция эквивалентна следующей:
 
 ```javascript
-'lists/:id': () =>
-     this.requireAdmin ().then (() =>
-        this.findEntityById ('lists').then (list =>
-          this.template ('list.html', { list: list })))
+    'lists/:id': () =>
+         this.requireAdmin ().then (() =>
+            this.findEntityById ('lists').then (list =>
+               this.template ('list.html', { list: list })
+            )
+         )
 ```
 
 Подробнее про этот механизм можно почитать в [гайде по HTTP серверу](https://github.com/kroitor/pk/wiki/HTTP-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80). Там описаны все грязные подробности обработки исключений, возврата значений и их интерпретации, а также про псевдо-глобальные переменные `$http` или `$env`, для доступа к контексту запроса.
