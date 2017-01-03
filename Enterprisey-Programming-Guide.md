@@ -69,7 +69,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 1. Пользователь не залогинен
 2. При этом ранее в цепочке было выполнено `resolveUser` или `requireXXX` — о которых речь пойдёт ниже.
 
-## this.resolveUser ()
+## this.resolveUser
 
 ```javascript
    'some/thing': [this.resolveUser, user => ...]
@@ -77,7 +77,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 
 Читает куки и пробивает пользователя по БД, записывая его в случае успеха в `$env.who` — и возвращая как результат (который приходит в качестве параметра следующего элемента цепочки). Если пользователь не определен, возвращает `undefined`.
 
-## this.requireUser / requireAdmin / requireDeveloper ()
+## this.requireUser / requireAdmin / requireDeveloper
 
 ```javascript
    'needs/login':    [this.requireUser,      who => ...],
@@ -140,10 +140,10 @@ this.doLogin ({ email: 'foo', password: '12345' })
 this.doLogout ()
 ```
 
-### this.asServerHerself ()
+### this.asServerHerself
 
 ```javascript
-   'some/thing': [this.asServerHerself, ...]
+   'some/thing': [this.asServerHerself, who => ...] // делает $env.who = this.serverHerself
 ```
 
-Выполняет запрос от имени сервера (`$env.who = this.serverHerself`). Вряд ли в прикладном коде вам это когда-либо понадобится — разве что для каких-нибудь одноразовых миграций/fixtures.
+Выполняет запрос от имени сервера (`this.serverHerself` — эта константа захардкодена в прикладном коде). Вряд ли в прикладном коде вам это когда-либо понадобится — разве что для каких-нибудь одноразовых миграций/fixtures.
