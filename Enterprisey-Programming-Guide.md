@@ -72,7 +72,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 ## this.resolveUser
 
 ```javascript
-   'some/thing': [this.resolveUser, user => ...]
+   'some/thing': [this.resolveUser, who => ...]
 ```
 
 Читает куки и пробивает пользователя по БД, записывая его в случае успеха в `$env.who` — и возвращая как результат (который приходит в качестве параметра следующего элемента цепочки). Если пользователь не определен, возвращает `undefined`.
