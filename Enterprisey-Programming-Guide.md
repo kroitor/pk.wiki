@@ -58,17 +58,18 @@ api () {
 
 Подробнее про этот механизм можно почитать в [гайде по HTTP серверу](https://github.com/kroitor/pk/wiki/HTTP-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80). Там описаны все грязные подробности обработки исключений, возврата значений и их интерпретации, а также про псевдо-глобальные переменные `$http` или `$env`, для доступа к контексту запроса.
 
-## Auth
-
-### this.asServerHerself ()
+## $env.who
 
 ```javascript
-   'some/thing': [this.asServerHerself, ...]
+if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 ```
 
-Выполняет запрос от имени сервера (`$env.who = this.serverHerself`). Вряд ли в прикладном коде вам это когда-либо понадобится — разве что для каких-нибудь одноразовых миграций/fixtures.
+Текущий пользователь — структура из коллекции `users`. Может быть `undefined` — это значит, что пользователь не был определён. Такое может быть если:
 
-### this.resolveUser ()
+1. Пользователь не залогинен
+2. При этом ранее в цепочке было выполнено `resolveUser` или `requireXXX` — о которых речь пойдёт ниже.
+
+## this.resolveUser ()
 
 ```javascript
    'some/thing': [this.resolveUser, user => ...]
@@ -76,7 +77,7 @@ api () {
 
 Читает куки и пробивает пользователя по БД, возвращая его как `$env.who` — а также параметром следующего элемента цепочки. Если пользователь не определен, возвращает `undefined`.
 
-### this.requireUser / requireAdmin / requireDeveloper ()
+## this.requireUser / requireAdmin / requireDeveloper ()
 
 ```javascript
    'needs/login':    [this.requireUser,      who => ...],
@@ -90,19 +91,19 @@ api () {
 2. Админ
 3. Разработчик
 
-##### requireUser
+#### 1. requireUser
 
 То же самое что `resolveUser` — только вместо `undefined`, выбрасывает исключение `$http.NotFoundError` в случае, если пользователя не удалось определить. Подходит как модификатор для API, имеющих смысл лишь в контексте залогиненного пользователя — чтобы не писать проверки вручную.
 
-##### requireAdmin
+#### 2. requireAdmin
 
 Ещё более специфичный вариант — требует, чтобы пользователь был админом (`$env.who.isAdmin`). Используйте как модификатор для API, доступных только админам.
 
-#### requireDeveloper
+### 3. requireDeveloper
 
 Самый строгий модификатор — требует, чтобы пользователь был разработчиком системы (`$env.who.isAdmin && $env.who.isDeveloper`). Используйте для ограничения опасных API от случайного доступа обычных админов. К слову, все ныне созданные админы являются разработчиками — других пока не завезли... но это только на первых порах. 
 
-### this.isAdmin / isDeveloper
+## this.isAdmin / isDeveloper
 
 ```javascript
 if (this.isAdmin) { ... }
@@ -110,7 +111,7 @@ if (this.isAdmin) { ... }
 
 Удобный шорткат вместо `$env.who && $env.who.isAdmin`. Дело в том, что недостаточно просто проверить `$env.who.isAdmin` — переменной `$env.who` может не быть, и тогда ваша проверка обломается — вылетит эксепшен. Пользуйтесь `this.isAdmin` для краткости.
 
-### this.doLogin / this.doLogout
+## Логин / логаут
 
 Доступно «из коробки» в качестве следующих публичных HTTP API:
 
@@ -121,7 +122,7 @@ if (this.isAdmin) { ... }
 
 Однако, их можно вызывать и вручную:
 
-#### doLogin
+### 1. doLogin ({ email, password })
 
 Логинит пользователя, возвращая его аналогично `resolveUser` — как `$env.who` и как результат промиса. Записывает авторизационный куки (с помощью `$http.setCookies`). Если логин не удался, выбрасывает исключение.
 
@@ -131,10 +132,18 @@ this.doLogin ({ email: 'foo', password: '12345' })
     .catch (e => /* ошибка логина */)
 ```
 
-#### doLogout
+### 2. doLogout
 
 Удаляет авторизационную куку (с помощью `$http.removeCookies`):
 
 ```javascript
 this.doLogout ()
 ```
+
+### this.asServerHerself ()
+
+```javascript
+   'some/thing': [this.asServerHerself, ...]
+```
+
+Выполняет запрос от имени сервера (`$env.who = this.serverHerself`). Вряд ли в прикладном коде вам это когда-либо понадобится — разве что для каких-нибудь одноразовых миграций/fixtures.
