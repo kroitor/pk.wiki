@@ -101,7 +101,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 if (this.isAdmin) { ... }
 ```
 
-Удобный шорткат вместо `$env.who && $env.who.isAdmin`. Дело в том, что недостаточно просто проверить `$env.who.isAdmin` — переменной `$env.who` может не быть, и тогда ваша проверка обломается — вылетит эксепшен. Пользуйтесь `this.isAdmin` для краткости.
+Удобный шорткат вместо `if ($env.who && $env.who.isAdmin) { ... }`. Недостаточно просто проверить `if ($env.who.isAdmin) { ... }` — переменная `$env.who` может быть не определена, и тогда ваша проверка обломается — вылетит эксепшен. Помните об этом — и пользуйтесь `this.isAdmin` для краткости, по возможности.
 
 ## Логин / логаут
 
@@ -114,7 +114,7 @@ if (this.isAdmin) { ... }
 
 Однако, их можно вызывать и вручную:
 
-### 1. doLogin ({ email, password })
+### this.doLogin ({ email, password })
 
 Логинит пользователя, возвращая его аналогично `resolveUser` — как `$env.who` и как результат промиса. Записывает авторизационный куки (с помощью `$http.setCookies`). Если логин не удался, выбрасывает исключение.
 
@@ -124,13 +124,9 @@ this.doLogin ({ email: 'foo', password: '12345' })
     .catch (e => /* ошибка логина */)
 ```
 
-### 2. doLogout
+### this.doLogout ()
 
-Удаляет авторизационную куку (с помощью `$http.removeCookies`):
-
-```javascript
-this.doLogout ()
-```
+Удаляет авторизационную куку (с помощью `$http.removeCookies`).
 
 ### this.asServerHerself
 
