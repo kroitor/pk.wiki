@@ -67,7 +67,7 @@
 2. При этом ранее в цепочке было выполнено `resolveUser` или `requireXXX` — о которых речь пойдёт ниже.
 
 ```javascript
-if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
+    if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 ```
 
 ## this.resolveUser
@@ -101,7 +101,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 Удобный шорткат вместо `if ($env.who && $env.who.isAdmin) { ... }`. Недостаточно просто проверить `if ($env.who.isAdmin) { ... }` — переменная `$env.who` может быть не определена, и тогда ваша проверка обломается — вылетит эксепшен. Помните об этом — и пользуйтесь `this.isAdmin` для краткости, по возможности.
 
 ```javascript
-if (this.isAdmin) { ... }
+    if (this.isAdmin) { ... }
 ```
 
 ## this.doLogin<br/>this.doLogout
@@ -117,12 +117,12 @@ if (this.isAdmin) { ... }
 Но можно вызывать и непосредственно:
 
 ```javascript
-this.doLogin ({ email: 'foo', password: '12345' })
-    .then (who => ...)
-    .catch (e => /* ошибка логина */)
+    this.doLogin ({ email: 'foo', password: '12345' })
+        .then (who => ...)
+        .catch (e => /* ошибка логина */)
 ```
 ```javascript
-this.doLogout ()
+    this.doLogout ()
 ```
 
 ## this.asServerHerself
@@ -205,7 +205,7 @@ this.doLogout ()
         .catch (e => ...)
 ```
 ```javascript
-    'api/news': this.allEntities.$ ('news')
+   'api/news': this.allEntities.$ ('news')
 ```
 
 ## this.findEntityById
