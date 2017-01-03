@@ -257,7 +257,7 @@ this.doLogout ()
 
 ## this.newEntity
 
-Создаёт новый элемент в коллекции. Возвращает структуру `{ entity, changes }` — для совместимости с `this.updateEntity`. Семантика у неё такая же.
+Создаёт новый элемент в коллекции. Возвращает [то же, что и `updateEntity`](https://github.com/kroitor/pk/wiki/Enterprisey-Programming-Guide#thisupdateentity).
 
 ```javascript
     this.newEntity ('news', { title: 'Good news everyone!', date: Date.now () })
@@ -270,7 +270,7 @@ this.doLogout ()
 
 ## this.deleteEntity
 
-Удаляет элемент с заданным `id` из коллекции, выбрасывая исключение, если такой элемент найти не удалось. Возвращает то же, что и методы `this.updateEntity` / `this.newEntity`:
+Удаляет элемент с заданным `id` из коллекции, выбрасывая исключение, если такой элемент найти не удалось.  Возвращает [то же, что и `updateEntity`](https://github.com/kroitor/pk/wiki/Enterprisey-Programming-Guide#thisupdateentity).
 
 ```javascript
     this.deleteEntity ('news', 'd41d8cd98f00b204e9800998ecf8427e')
