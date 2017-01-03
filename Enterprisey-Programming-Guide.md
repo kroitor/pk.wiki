@@ -174,6 +174,7 @@ this.doLogout ()
 
 ```javascript
     'api/news': this.collectionAPI ('news', {
+                   сreate: ...,
                    read: ...,
                    readAll: ...,
                    update: ...,
