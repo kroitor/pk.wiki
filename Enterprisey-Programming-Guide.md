@@ -109,8 +109,8 @@
 Доступно «из коробки» в качестве следующих публичных HTTP API:
 
 ```javascript
-    'api/login': { post: [this.receiveJSON, this.doLogin] },
-    'api/logout': { post: this.doLogout } }
+    'api/login':  { post: [this.receiveJSON, this.doLogin] },
+    'api/logout': { post:                    this.doLogout } }
 
 ```
 
@@ -138,7 +138,7 @@
 ## this.dbName
 
 ```javascript
-    $requires: { dbName: 'string' },
+   dbName: 'helloWorld'
 ```
 
 Константа, содержащая имя монговской БД. Вы должны определить её в прикладном коде.
