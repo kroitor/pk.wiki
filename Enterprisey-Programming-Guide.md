@@ -57,7 +57,9 @@
 
 Подробнее про этот механизм можно почитать в [гайде по HTTP серверу](https://github.com/kroitor/pk/wiki/HTTP-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80). Там описаны все грязные подробности обработки исключений, возврата значений и их интерпретации, а также про псевдо-глобальные переменные `$http` или `$env`, для доступа к контексту запроса.
 
-## `$env.who`
+## Авторизация, идентификация, права доступа
+
+### `$env.who`
 
 ```javascript
 if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
@@ -68,7 +70,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 1. Пользователь не залогинен
 2. При этом ранее в цепочке было выполнено `resolveUser` или `requireXXX` — о которых речь пойдёт ниже.
 
-## `this.resolveUser`
+### `this.resolveUser`
 
 ```javascript
    'some/thing': [this.resolveUser, who => ...]
@@ -78,7 +80,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 
 Если пользователя найти не удалось, возвращает `undefined` — но никаких ошибок при этом не выбрасывается. Если же вам нужно выбрасывать ошибку при неудаче (явно требуя логина) — см. следующую группу методов...
 
-## `this.requireUser`<br/>`this.requireAdmin`<br/>`this.requireDeveloper`
+### `this.requireUser`<br/>`this.requireAdmin`<br/>`this.requireDeveloper`
 
 ```javascript
    'needs/login':    [this.requireUser,      who => ...],
@@ -94,7 +96,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 
 3. **`this.requireDeveloper`**. Самый строгий модификатор — требует, чтобы пользователь был разработчиком системы (`$env.who.isAdmin && $env.who.isDeveloper`). Используйте для ограничения опасных API от случайного доступа обычных админов. К слову, все ныне созданные админы являются разработчиками — других пока не завезли... но это только на первых порах. 
 
-## `this.isAdmin`<br/>`this.isDeveloper`
+### `this.isAdmin`<br/>`this.isDeveloper`
 
 ```javascript
 if (this.isAdmin) { ... }
@@ -102,7 +104,7 @@ if (this.isAdmin) { ... }
 
 Удобный шорткат вместо `if ($env.who && $env.who.isAdmin) { ... }`. Недостаточно просто проверить `if ($env.who.isAdmin) { ... }` — переменная `$env.who` может быть не определена, и тогда ваша проверка обломается — вылетит эксепшен. Помните об этом — и пользуйтесь `this.isAdmin` для краткости, по возможности.
 
-## `this.doLogin`<br/>`this.doLogout`
+### `this.doLogin`<br/>`this.doLogout`
 
 Доступно «из коробки» в качестве следующих публичных HTTP API:
 
@@ -123,10 +125,53 @@ this.doLogin ({ email: 'foo', password: '12345' })
 this.doLogout ()
 ```
 
-## `this.asServerHerself`
+### `this.asServerHerself`
 
 ```javascript
    'some/thing': [this.asServerHerself, who => ...] // делает $env.who = this.serverHerself
 ```
 
 Выполняет запрос от имени сервера. Вряд ли в прикладном коде вам это когда-либо понадобится — разве что для каких-нибудь одноразовых миграций/fixtures. Константа `this.serverHerself` должна быть определена в прикладном коде.
+
+## Работа с коллекциями (бэкенд)
+
+### `this.collectionAPI (collectionName[, cfg])`
+
+Генерирует CRUD API для заданной коллекции. Пример:
+
+```javascript
+    'api/news': this.collectionAPI ('news')
+```
+
+Сгенерирует следующие ендпойнты (по умолчанию доступные только для админов):
+
+```javascript
+'api/news':              { get: /* read (all) */,   post: /* create */ },
+'api/news/:id':          { get: /* read */,         post: /* update */ },
+'api/news/:id/delete':   {                          post: /* delete */ },
+'api/news/query/@query': { get: /* custom query */, post: /* custom query */ }
+```
+
+В _create_ и _update_ обработчики должен приходить JSON `{ changes: { ... } }`, где `changes` будет передано в `this.newEntity` или `this.updateEntity` соответственно.
+
+Можно переопределить обработчики:
+
+```javascript
+    'api/news': this.collectionAPI ('news', {
+                   read: ...,
+                   readAll: ...,
+                   update: ...,
+                   del: ...,
+                   query: ...
+                })
+```
+
+Можно встроиться в цепочку дефолтных обработчиков, указав _before_ / _after_ действия:
+
+```javascript
+    'api/news': this.collectionAPI ('news', {
+                   beforeCreate: ..., created: ...,
+                   beforeUpdate: ..., updated: ...,
+                   beforeDelete: ..., deleted: ...
+                })
+```
