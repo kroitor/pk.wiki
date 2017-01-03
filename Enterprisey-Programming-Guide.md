@@ -170,8 +170,6 @@
     'api/news/query/@query': { get: /* custom query */, post: /* custom query */ }
 ```
 
-В _create_ и _update_ обработчики должен приходить JSON вида `{ changes: { ... } }`. Параметр `changes` будет передан в соответствующие CRUD-методы, описанные ниже.
-
 ### Переопределение обработчиков:
 
 ```javascript
@@ -194,6 +192,10 @@
                    beforeDelete: ..., deleted: ...
                 })
 ```
+
+### I/O
+
+В **create** и **update** обработчики должен приходить JSON вида `{ changes: { ... } }`. Параметр `changes` будет передан в соответствующие CRUD-методы ([`newEntity`](https://github.com/kroitor/pk/wiki/Enterprisey-Programming-Guide#thisnewentity) / [`updateEntity`](https://github.com/kroitor/pk/wiki/Enterprisey-Programming-Guide#thisupdateentity)), результат выполнения которых будет возвращён _as is_.
 
 ## this.allEntities
 
