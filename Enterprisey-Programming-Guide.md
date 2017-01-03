@@ -305,3 +305,41 @@
 ```javascript
    'api/news/:id/delete': { post: this.deleteEntity.$ ('news') } // неявная передача id
 ```
+
+# History API
+
+## Тонкая настройка
+
+Модуль `server/history.js` добавляет некоторую специфику CRUD-методам, описанным выше. В частности, через `$env` можно передавать следующие булёвы параметры, конфигурирующие тонкую механику подсистемы журналирования:
+
+```javascript
+$env = {
+    supressHistoryWrite:   /* подавляет запись в историю */
+    supressPeerNotify:     /* подавляет рассылку записи через WebSocket */
+    supressMarkAsModified: /* подавляет обновление даты последнего изменения */
+}
+```
+
+Также можно переопределять дату изменения с помощью задания `$env.when`:
+
+```javascript
+    $env.when = Date.yesterday ()
+    this.updateEntity (...)
+```
+
+В случае HTTP-вызова, эти параметры можно передавать рядом с `changes` в JSON-структуре:
+
+```javascript
+    JSONAPI.post ('news/d41d8cd98f00b204e9800998ecf8427e', {
+        what: {
+            changes: {
+                title: 'New title',
+            },
+            supressHistoryWrite: true,
+            supressPeerNotify: true,
+            when: Date.yesterday ()
+        }
+    })
+```
+
+Эта функциональность доступна только админам, и нужна в довольно редких и специфичных случаях — надеюсь, вам это никогда не понадобится.
