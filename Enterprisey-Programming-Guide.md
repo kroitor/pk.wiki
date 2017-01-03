@@ -315,13 +315,9 @@
         supressHistoryWrite:   /* подавляет запись в историю */
         supressPeerNotify:     /* подавляет рассылку записи через WebSocket */
         supressMarkAsModified: /* подавляет обновление даты последнего изменения */
+        when:                  /* для задания даты изменения «задним числом» */
     }
-```
 
-Также можно переопределять дату изменения с помощью задания `$env.when`:
-
-```javascript
-    $env.when = Date.yesterday ()
     this.updateEntity (...)
 ```
 
