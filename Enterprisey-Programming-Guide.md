@@ -103,30 +103,26 @@ if (this.isAdmin) { ... }
 
 Удобный шорткат вместо `if ($env.who && $env.who.isAdmin) { ... }`. Недостаточно просто проверить `if ($env.who.isAdmin) { ... }` — переменная `$env.who` может быть не определена, и тогда ваша проверка обломается — вылетит эксепшен. Помните об этом — и пользуйтесь `this.isAdmin` для краткости, по возможности.
 
-## Логин / логаут
+## this.doLogin / this.doLogout
 
 Доступно «из коробки» в качестве следующих публичных HTTP API:
 
 ```javascript
     'api/login': { post: [this.receiveJSON, this.doLogin] },
     'api/logout': { post: this.doLogout } }
+
 ```
 
-Однако, их можно вызывать и вручную:
-
-### this.doLogin ({ email, password })
-
-Логинит пользователя, возвращая его аналогично `resolveUser` — как `$env.who` и как результат промиса. Записывает авторизационный куки (с помощью `$http.setCookies`). Если логин не удался, выбрасывает исключение.
+Но можно вызывать и непосредственно:
 
 ```javascript
 this.doLogin ({ email: 'foo', password: '12345' })
     .then (who => ...)
     .catch (e => /* ошибка логина */)
 ```
-
-### this.doLogout ()
-
-Удаляет авторизационную куку (с помощью `$http.removeCookies`).
+```javascript
+this.doLogout ()
+```
 
 ### this.asServerHerself
 
@@ -134,4 +130,4 @@ this.doLogin ({ email: 'foo', password: '12345' })
    'some/thing': [this.asServerHerself, who => ...] // делает $env.who = this.serverHerself
 ```
 
-Выполняет запрос от имени сервера (`this.serverHerself` — эта константа захардкодена в прикладном коде). Вряд ли в прикладном коде вам это когда-либо понадобится — разве что для каких-нибудь одноразовых миграций/fixtures.
+Выполняет запрос от имени сервера. Вряд ли в прикладном коде вам это когда-либо понадобится — разве что для каких-нибудь одноразовых миграций/fixtures. Константа `this.serverHerself` должна быть определена в прикладном коде.
