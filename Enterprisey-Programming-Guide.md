@@ -58,7 +58,7 @@ api () {
 
 Подробнее про этот механизм можно почитать в [гайде по HTTP серверу](https://github.com/kroitor/pk/wiki/HTTP-%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80). Там описаны все грязные подробности обработки исключений, возврата значений и их интерпретации, а также про псевдо-глобальные переменные `$http` или `$env`, для доступа к контексту запроса.
 
-## $env.who
+## `$env.who`
 
 ```javascript
 if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
@@ -69,7 +69,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 1. Пользователь не залогинен
 2. При этом ранее в цепочке было выполнено `resolveUser` или `requireXXX` — о которых речь пойдёт ниже.
 
-## this.resolveUser
+## `this.resolveUser`
 
 ```javascript
    'some/thing': [this.resolveUser, who => ...]
@@ -79,7 +79,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 
 Если пользователя найти не удалось, возвращает `undefined` — но никаких ошибок при этом не выбрасывается. Если же вам нужно выбрасывать ошибку при неудаче (явно требуя логина) — см. следующую группу методов...
 
-## this.requireUser / requireAdmin / requireDeveloper
+## `this.requireUser` / `this.requireAdmin` / `this.requireDeveloper`
 
 ```javascript
    'needs/login':    [this.requireUser,      who => ...],
@@ -95,7 +95,7 @@ if ($env.who) { sendMail ($env.who.email, "thanks for registration!") }
 
 3. **this.requireDeveloper**. Самый строгий модификатор — требует, чтобы пользователь был разработчиком системы (`$env.who.isAdmin && $env.who.isDeveloper`). Используйте для ограничения опасных API от случайного доступа обычных админов. К слову, все ныне созданные админы являются разработчиками — других пока не завезли... но это только на первых порах. 
 
-## this.isAdmin / isDeveloper
+## `this.isAdmin` / `this.isDeveloper`
 
 ```javascript
 if (this.isAdmin) { ... }
@@ -103,7 +103,7 @@ if (this.isAdmin) { ... }
 
 Удобный шорткат вместо `if ($env.who && $env.who.isAdmin) { ... }`. Недостаточно просто проверить `if ($env.who.isAdmin) { ... }` — переменная `$env.who` может быть не определена, и тогда ваша проверка обломается — вылетит эксепшен. Помните об этом — и пользуйтесь `this.isAdmin` для краткости, по возможности.
 
-## this.doLogin / this.doLogout
+## `this.doLogin` / `this.doLogout`
 
 Доступно «из коробки» в качестве следующих публичных HTTP API:
 
@@ -124,7 +124,7 @@ this.doLogin ({ email: 'foo', password: '12345' })
 this.doLogout ()
 ```
 
-### this.asServerHerself
+## `this.asServerHerself`
 
 ```javascript
    'some/thing': [this.asServerHerself, who => ...] // делает $env.who = this.serverHerself
