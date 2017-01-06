@@ -251,7 +251,7 @@
 Поиск элемента в коллекции по заданному критерию. Это либо Mongo-запрос (передаётся _as is_)...
 
 ```javascript
-    this.findEntityById ('news', { created: { $gt: Date.yesterday () } })
+    this.findEntity ('news', { created: { $gt: Date.yesterday () } })
         .then (article => ...)
         .catch (e => /* новость не найдена */)
 ```
@@ -259,7 +259,7 @@
 ...либо строгий матчинг по значению некого параметра из `$env`, например:
 
 ```javascript
-    'usersByEmail/:email': this.findEntityById ('user', 'email')
+    'usersByEmail/:email': this.findEntity ('user', 'email')
 ```
 
 ## this.updateEntity
