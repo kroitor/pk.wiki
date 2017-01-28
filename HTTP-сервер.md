@@ -384,6 +384,10 @@ $http.redirect ('/')
 [this.allowOrigin ('*'), ...]
 ```
 
+# [useless/server/webpack](https://github.com/xpl/useless/blob/master/server/webpack.js)
+
+[См. отдельный мануал тут](https://github.com/kroitor/pk/wiki/Webpack.js-server-trait).
+
 # [useless/server/supervisor](https://github.com/xpl/useless/blob/master/server/supervisor.js)
 
 При подключении этого трейта, приложение обретет возможность авто-перезапуска при ошибках и при изменениях в исходном коде. Плюс такого подхода, по сравнению с внешними инструментами (типа `nodemon` или `supervisor`) в минималистичности и полном программном контроле над механизмом перезапуска.
