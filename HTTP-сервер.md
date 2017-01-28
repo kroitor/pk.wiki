@@ -554,7 +554,7 @@ import './Button.css'
 <link rel="stylesheet" type="text/css" href="/build/useless.devtools.css?1485634475000"></link>
 <script type="text/javascript" src="/build/useless.devtools.js?1485634475000"></script>
 <link rel="stylesheet" type="text/css" href="/build/index.css?1485634475000"></link>
-<script type="text/javascript" src="/build/index.js?1485634475000"></script>
+<script type="text/javascript" src="/build/index.min.js?1485634475000"></script>
 ```
 
 Обратите внимание на сгенерированные timestamp-ы (дата последнего изменения файла), на `.min.js` и на отдельные `.css`-файлы, которых нет в предыдущем примере. Обратите также внимание на то, что `useless.devtools.js` включен несжатым — это потому что для него выборочно выключено сжатие, это задаётся включением в файл специального комментария с меткой:
