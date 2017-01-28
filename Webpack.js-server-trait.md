@@ -143,28 +143,30 @@ import './Button.css'
 # Подключение бандлов в HTML
 
 ```html
-    <%= this.webpackEmbed ('shared') %>
-    <%= this.webpackEmbed ('useless.client') %>
-    <%= this.webpackEmbed ('useless.devtools') %>
-    <%= this.webpackEmbed ('index') %>
+<%= this.webpackEmbed ('shared') %>
+<%= this.webpackEmbed ('useless.client') %>
+<%= this.webpackEmbed ('useless.devtools') %>
+<%= this.webpackEmbed ('index') %>
 ```
 
 При этом вся необходимая обвязка будет сгенерирована автоматически. К примеру, если у нас включен `hotReload` (обратите внимание на порт `3000`):
 
 ```html
 <!-- HOT RELOAD ENABLED --><script type="text/javascript" src="http://localhost:3000/build/shared.js"></script>
-    <!-- HOT RELOAD ENABLED --><script type="text/javascript" src="http://localhost:3000/build/useless.client.js"></script>
-    <!-- HOT RELOAD ENABLED --><script type="text/javascript" src="http://localhost:3000/build/useless.devtools.js"></script>
-    <!-- HOT RELOAD ENABLED --><script type="text/javascript" src="http://localhost:3000/build/index.js"></script>
+<!-- HOT RELOAD ENABLED --><script type="text/javascript" src="http://localhost:3000/build/useless.client.js"></script>
+<!-- HOT RELOAD ENABLED --><script type="text/javascript" src="http://localhost:3000/build/useless.devtools.js"></script>
+<!-- HOT RELOAD ENABLED --><script type="text/javascript" src="http://localhost:3000/build/index.js"></script>
 ```
 
 Если же у нас нет `hotReload`, и включен `separateCSS` и `compress`, то мы увидим следующее:
 
 ```html
-    <script type="text/javascript" src="/build/shared.min.js?1485634475000"></script>
-    <script type="text/javascript" src="/build/useless.client.min.js?1485634475000"></script>
-    <link rel="stylesheet" type="text/css" href="/build/useless.devtools.css?1485634475000"></link><script type="text/javascript" src="/build/useless.devtools.js?1485634475000"></script>
-    <link rel="stylesheet" type="text/css" href="/build/index.css?1485634475000"></link><script type="text/javascript" src="/build/index.js?1485634475000"></script>
+<script type="text/javascript" src="/build/shared.min.js?1485634475000"></script>
+<script type="text/javascript" src="/build/useless.client.min.js?1485634475000"></script>
+<link rel="stylesheet" type="text/css" href="/build/useless.devtools.css?1485634475000"></link>
+<script type="text/javascript" src="/build/useless.devtools.js?1485634475000"></script>
+<link rel="stylesheet" type="text/css" href="/build/index.css?1485634475000"></link>
+<script type="text/javascript" src="/build/index.js?1485634475000"></script>
 ```
 
 Обратите внимание на сгенерированные timestamp-ы (дата последнего изменения файла), на `.min.js` и на отдельный `index.css` (которого нет в предыдущем примере). Обратите также внимание на то, что `useless.devtools.js` включен несжатым — это потому что для него выборочно выключено сжатие, это задаётся указанием в самом файле специального комментария с меткой:
