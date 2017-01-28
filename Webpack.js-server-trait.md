@@ -161,12 +161,18 @@ import './Button.css'
 Если же у нас нет `hotReload`, и включен `separateCSS` и `compress`, то мы увидим следующее:
 
 ```html
-    <script type="text/javascript" src="/build/shared.js?1485634475000"></script>
-    <script type="text/javascript" src="/build/useless.client.js?1485634475000"></script>
+    <script type="text/javascript" src="/build/shared.min.js?1485634475000"></script>
+    <script type="text/javascript" src="/build/useless.client.min.js?1485634475000"></script>
     <link rel="stylesheet" type="text/css" href="/build/useless.devtools.css?1485634475000"></link><script type="text/javascript" src="/build/useless.devtools.js?1485634475000"></script>
     <link rel="stylesheet" type="text/css" href="/build/index.css?1485634475000"></link><script type="text/javascript" src="/build/index.js?1485634475000"></script>
 ```
 
-Обратите внимание на сгенерированные timestamp-ы (дата последнего изменения файла) и на отдельный `index.css` (которого нет в предыдущем примере).
+Обратите внимание на сгенерированные timestamp-ы (дата последнего изменения файла), на `.min.js` и на отдельный `index.css` (которого нет в предыдущем примере). Обратите также внимание на то, что `useless.devtools.js` включен несжатым — это потому что для него выборочно выключено сжатие, это задаётся указанием в самом файле специального комментария с меткой:
+
+```
+// __NO_COMPRESS__
+```
+
+Подобное может понадобиться, если сжатие файла каким-то образом приводит к ошибкам в коде. Такое иногда бывает — все эти чудо-компрессоры не застрахованы от ошибок...
 
 Как видите, `webpackEmbed` это довольно удобная абстракция, позволяющая не думать о том, как именно должен подключаться бандл в различных конфигурациях сервера. Как будто вы просто делаете `require` модуля в HTML. Собственно, вся эта ебатория с WebPack нужна была именно для того чтобы обеспечить такой уровень абстракции в этом деле...
