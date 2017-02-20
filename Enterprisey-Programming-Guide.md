@@ -137,13 +137,18 @@
 
 # Работа с коллекциями (бэкенд)
 
-## this.dbName
+## this.config.db
 
 ```javascript
-   dbName: 'helloWorld'
+{     "name":     "pk",
+      "host":     "localhost",
+      "port":      27017,
+   // "username": "admin", // опционально
+   // "password": "123456"
+},
 ```
 
-Константа, содержащая имя монговской БД. Вы должны определить её в прикладном коде.
+Конфигурация подключения к MongoDB. Можно определять как через `config.json` (если у вас подключен трейт `useless/server/config`), так и через `$defaults: { config: { db: { ... } } }`.
 
 ## $global.Collections
 
